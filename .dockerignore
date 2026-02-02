@@ -1,0 +1,15 @@
+.git
+.vscode
+out
+.deps
+.distfiles
+installer/.deps
+installer/dist
+x86
+amd64
+arm64
+*.msi
+*.zip
+*.tar
+*.gz
+*.7z

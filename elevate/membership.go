@@ -25,7 +25,7 @@ func isAdmin(token windows.Token) bool {
 }
 
 func TokenIsElevatedOrElevatable(token windows.Token) bool {
-	if token.IsElevated() && isAdmin(token) {
+	if token.IsElevated() || isAdmin(token) {
 		return true
 	}
 	linked, err := token.GetLinkedToken()
@@ -33,7 +33,7 @@ func TokenIsElevatedOrElevatable(token windows.Token) bool {
 		return false
 	}
 	defer linked.Close()
-	return linked.IsElevated() && isAdmin(linked)
+	return linked.IsElevated() || isAdmin(linked)
 }
 
 func IsAdminDesktop() (bool, error) {
